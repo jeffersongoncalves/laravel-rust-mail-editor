@@ -1,0 +1,42 @@
+{%- set pad = p.cell_padding | d(16) -%}
+{%- set filter = "filter:grayscale(100%);" if (p.grayscale | d(true) is truthy) else "" -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:12px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                {%- for row in x.rows %}
+                    <tr>
+                        {%- for logo in row.logos %}
+                            {%- if logo is mapping %}
+                                {%- set src = logo.src | d("") %}
+                                {%- set alt = logo.alt | d("") %}
+                                {%- set link = logo.link | d("") %}
+                            {%- else %}
+                                {%- set src = logo %}
+                                {%- set alt = "" %}
+                                {%- set link = "" %}
+                            {%- endif %}
+                            <td width="{{ x.col_width | s }}%" align="center" valign="middle" style="padding:{{ pad | e }}px;">
+                                {%- if link is truthy %}
+                                    <a href="{{ link | e }}" target="_blank" style="text-decoration:none;">
+                                {%- endif %}
+                                <img
+                                    src="{{ src | e }}"
+                                    alt="{{ alt | e }}"
+                                    width="{{ x.img_width | s }}"
+                                    style="display:block;max-width:100%;height:auto;border:0;{{ filter }}"
+                                />
+                                {%- if link is truthy %}
+                                    </a>
+                                {%- endif %}
+                            </td>
+                        {%- endfor %}
+                        {%- for _ in range(row.fill) %}
+                            <td width="{{ x.col_width | s }}%" style="padding:{{ pad | e }}px;">&nbsp;</td>
+                        {%- endfor %}
+                    </tr>
+                {%- endfor %}
+            </table>
+        </td>
+    </tr>
+</table>

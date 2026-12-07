@@ -1,0 +1,32 @@
+{%- set text = p.text | d("Click here") -%}
+{%- set url = p.url | d("#") -%}
+{%- set bg = p.bg_color | d("#185FA5") -%}
+{%- set color = p.text_color | d("#ffffff") -%}
+{%- set radius = p.border_radius | d("4") -%}
+{%- set size = p.font_size | d("16") -%}
+{%- set font = p.font_family | d("Arial, Helvetica, sans-serif") -%}
+{%- set align = p.align | d("center") -%}
+{%- set full = (p.width | d("auto") | s) == "full" -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:{{ p.outer_padding | d("8px 24px") | e }};text-align:{{ align | e }};" align="{{ align | e }}">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" {% if full %}width="100%" style="width:100%;"{% else %}style="margin:0 auto;" align="{{ align | e }}"{% endif %}>
+                <tr>
+                    <td style="border-radius:{{ radius | e }}px;background-color:{{ bg | e }};text-align:center;" align="center" bgcolor="{{ bg | e }}">
+                        <!--[if mso]>
+                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ url | e }}" style="height:auto;v-text-anchor:middle;{% if full %}width:100%;{% else %}width:auto;{% endif %}" arcsize="{{ x.arcsize | s }}%" strokecolor="{{ bg | e }}" fillcolor="{{ bg | e }}">
+                        <w:anchorlock/>
+                        <center style="color:{{ color | e }};font-family:{{ font | e }};font-size:{{ size | e }}px;font-weight:bold;">{{ text | e }}</center>
+                        </v:roundrect>
+                        <![endif]-->
+                        <!--[if !mso]><!-->
+                        <a href="{{ url | e }}" target="_blank" style="background-color:{{ bg | e }};border-radius:{{ radius | e }}px;color:{{ color | e }};display:{% if full %}block{% else %}inline-block{% endif %};font-family:{{ font | e }};font-size:{{ size | e }}px;font-weight:bold;padding:{{ p.padding | d("14px 28px") | e }};text-align:center;text-decoration:none;{% if full %}width:100%;box-sizing:border-box;{% endif %}-webkit-text-size-adjust:none;mso-hide:all;">
+                            {{ text | e }}
+                        </a>
+                        <!--<![endif]-->
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

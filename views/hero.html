@@ -1,0 +1,62 @@
+{%- set bg = p.bg_color | d("#185FA5") -%}
+{%- set image = p.bg_image | d("") -%}
+{%- set color = p.text_color | d("#ffffff") -%}
+{%- set title = p.title | d("") -%}
+{%- set subtitle = p.subtitle | d("") -%}
+{%- set align = p.align | d("center") -%}
+{%- set font = p.font_family | d("Arial, Helvetica, sans-serif") -%}
+{%- set cta = p.cta_text | d("") -%}
+{%- set cta_url = p.cta_url | d("#") -%}
+{%- set cta_bg = p.cta_bg_color | d("#ffffff") -%}
+{%- set cta_color = p.cta_text_color | d("#185FA5") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="background-color:{{ bg | e }};{% if image is truthy %}background-image:url({{ image | e }});background-size:cover;background-position:center center;background-repeat:no-repeat;{% endif %}">
+            {%- if image is truthy %}
+                <!--[if gte mso 9]>
+                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;">
+                <v:fill type="tile" src="{{ image | e }}" color="{{ bg | e }}"/>
+                <v:textbox style="mso-fit-shape-to-text:true" inset="0,0,0,0">
+                <![endif]-->
+            {%- endif %}
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="padding:{{ p.padding | d("60px 24px") | e }};text-align:{{ align | e }};" align="{{ align | e }}">
+                        {%- if title is truthy %}
+                            <h1 style="margin:0 0 16px 0;font-family:{{ font | e }};font-size:{{ p.title_size | d("36") | e }}px;line-height:1.2;font-weight:bold;color:{{ color | e }};">
+                                {{ title | e }}
+                            </h1>
+                        {%- endif %}
+                        {%- if subtitle is truthy %}
+                            <p style="margin:0 0 24px 0;font-family:{{ font | e }};font-size:{{ p.subtitle_size | d("18") | e }}px;line-height:1.5;color:{{ color | e }};">
+                                {{ subtitle | e }}
+                            </p>
+                        {%- endif %}
+                        {%- if cta is truthy %}
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;" align="{{ align | e }}">
+                                <tr>
+                                    <td>
+                                        <!--[if mso]>
+                                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ cta_url | e }}" style="height:44px;v-text-anchor:middle;width:auto;" arcsize="10%" strokecolor="{{ cta_bg | e }}" fillcolor="{{ cta_bg | e }}">
+                                        <w:anchorlock/>
+                                        <center style="color:{{ cta_color | e }};font-family:{{ font | e }};font-size:16px;font-weight:bold;">{{ cta | e }}</center>
+                                        </v:roundrect>
+                                        <![endif]-->
+                                        <!--[if !mso]><!-->
+                                        <a href="{{ cta_url | e }}" target="_blank" style="background-color:{{ cta_bg | e }};border-radius:{{ p.cta_border_radius | d("4") | e }}px;color:{{ cta_color | e }};display:inline-block;font-family:{{ font | e }};font-size:16px;font-weight:bold;line-height:44px;padding:0 28px;text-align:center;text-decoration:none;-webkit-text-size-adjust:none;mso-hide:all;">
+                                            {{ cta | e }}
+                                        </a>
+                                        <!--<![endif]-->
+                                    </td>
+                                </tr>
+                            </table>
+                        {%- endif %}
+                    </td>
+                </tr>
+            </table>
+            {%- if image is truthy %}
+                <!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
+            {%- endif %}
+        </td>
+    </tr>
+</table>

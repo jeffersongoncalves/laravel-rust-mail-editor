@@ -1,0 +1,29 @@
+{%- set text = p.text | d("") -%}
+{%- set author = p.author | d("") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:16px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="font-size:28px;line-height:1;padding-bottom:12px;color:{{ p.star_color | d("#EF9F27") | e }};font-family:Arial,sans-serif;">
+                        {{ x.stars | s }}
+                    </td>
+                </tr>
+                {%- if text is truthy %}
+                    <tr>
+                        <td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#555555;font-style:italic;padding-bottom:8px;">
+                            &ldquo;{{ text | e }}&rdquo;
+                        </td>
+                    </tr>
+                {%- endif %}
+                {%- if author is truthy %}
+                    <tr>
+                        <td style="font-family:Arial,sans-serif;font-size:13px;font-weight:bold;color:#333333;">
+                            &mdash; {{ author | e }}
+                        </td>
+                    </tr>
+                {%- endif %}
+            </table>
+        </td>
+    </tr>
+</table>

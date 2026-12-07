@@ -1,0 +1,32 @@
+{%- set align = p.align | d("center") -%}
+{%- set logo = p.logo_src | d("") -%}
+{%- set logo_link = p.logo_link | d("") -%}
+{%- set web = p.web_link | d("") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:{{ p.bg_color | d("#ffffff") | e }};">
+    <tr>
+        <td style="padding:{{ p.padding | d("16px 24px") | e }};text-align:{{ align | e }};" align="{{ align | e }}">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="text-align:{{ align | e }};" align="{{ align | e }}">
+                        {%- if logo is truthy %}
+                            {%- if logo_link is truthy %}
+                                <a href="{{ logo_link | e }}" target="_blank" style="text-decoration:none;">
+                            {%- endif %}
+                            <img src="{{ logo | e }}" alt="{{ p.logo_alt | d("") | e }}" style="display:inline-block;max-height:{{ p.logo_height | d("50") | e }}px;width:auto;border:0;outline:none;text-decoration:none;" />
+                            {%- if logo_link is truthy %}
+                                </a>
+                            {%- endif %}
+                        {%- endif %}
+                    </td>
+                    {%- if web is truthy %}
+                        <td style="text-align:right;vertical-align:middle;" align="right">
+                            <a href="{{ web | e }}" target="_blank" style="color:#666666;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-decoration:underline;">
+                                View in browser
+                            </a>
+                        </td>
+                    {%- endif %}
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

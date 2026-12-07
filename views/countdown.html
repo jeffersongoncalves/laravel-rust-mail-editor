@@ -1,0 +1,18 @@
+{%- set label = p.label | d("Offer ends in") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="text-align:center;padding:16px 24px;">
+            {%- if x.url %}
+                <img src="{{ x.url | e }}"
+                     alt="{{ label | e }}"
+                     width="{{ x.width | s }}"
+                     height="{{ x.height | s }}"
+                     style="display:block;margin:0 auto;max-width:100%;height:auto;">
+            {%- else %}
+                <p style="font-family:Arial,sans-serif;font-size:14px;color:#999;text-align:center;margin:0;">
+                    {{ label | e }}: {{ p.expired_text | d("Offer expired") | e }}
+                </p>
+            {%- endif %}
+        </td>
+    </tr>
+</table>

@@ -1,0 +1,26 @@
+{%- set thumb = p.thumb_src | d("") -%}
+{%- set width = p.width | d("100%") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td align="center" style="padding:12px 24px;">
+            <a href="{{ p.video_url | d("#") | e }}" target="_blank" style="display:inline-block;position:relative;text-decoration:none;">
+                {%- if thumb is truthy %}
+                    <img
+                        src="{{ thumb | e }}"
+                        alt="{{ p.alt | d("Watch video") | e }}"
+                        width="{{ x.img_width | e }}"
+                        style="display:block;max-width:100%;width:{{ width | e }};height:auto;border:0;border-radius:8px;"
+                    />
+                {%- else %}
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="552" style="width:100%;max-width:552px;background-color:#f0f0f0;border-radius:8px;">
+                        <tr>
+                            <td align="center" valign="middle" style="padding:60px 0;font-size:48px;color:rgba(0,0,0,0.3);">
+                                &#9654;
+                            </td>
+                        </tr>
+                    </table>
+                {%- endif %}
+            </a>
+        </td>
+    </tr>
+</table>

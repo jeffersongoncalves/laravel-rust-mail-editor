@@ -1,0 +1,18 @@
+{%- set height = p.height | d("24") -%}
+{%- set mobile = p.mobile_height | d(none) -%}
+{%- if mobile is truthy %}
+<style>
+    @media only screen and (max-width: 480px) {
+        .{{ x.id | s }} {
+            height: {{ mobile | e }}px !important;
+        }
+    }
+</style>
+{%- endif %}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td class="{% if mobile is truthy %}{{ x.id | s }}{% endif %}" style="height:{{ height | e }}px;font-size:0;line-height:0;overflow:hidden;" height="{{ height | e }}">
+            &nbsp;
+        </td>
+    </tr>
+</table>

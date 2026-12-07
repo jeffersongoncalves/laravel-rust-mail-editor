@@ -1,0 +1,19 @@
+{%- set src = p.src | d("") -%}
+{%- set link = p.link | d("") -%}
+{%- set width = p.width | d("100%") -%}
+{%- set align = p.align | d("center") -%}
+{%- if src is truthy %}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:{{ p.padding | d("0 24px") | e }};text-align:{{ align | e }};" align="{{ align | e }}">
+            {%- if link is truthy %}
+                <a href="{{ link | e }}" target="_blank" style="text-decoration:none;">
+            {%- endif %}
+            <img src="{{ src | e }}" alt="{{ p.alt | d("") | e }}" width="{{ width | s | replace("%", "") | e }}" style="display:block;max-width:100%;width:{{ width | e }};height:auto;border:0;outline:none;text-decoration:none;" />
+            {%- if link is truthy %}
+                </a>
+            {%- endif %}
+        </td>
+    </tr>
+</table>
+{%- endif %}

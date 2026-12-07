@@ -1,0 +1,51 @@
+{%- set text = p.text_color | d("#888888") -%}
+{%- set link = p.link_color | d("#666666") -%}
+{%- set font = p.font_family | d("Arial, Helvetica, sans-serif") -%}
+{%- set size = p.font_size | d("13") -%}
+{%- set address = p.address | d("") -%}
+{%- set web = p.web_version_url | d("") -%}
+{%- set copyright = p.copyright | d("") -%}
+{%- set social = p.social_links | aslist -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:{{ p.bg_color | d("#f5f5f5") | e }};">
+    <tr>
+        <td style="padding:{{ p.padding | d("32px 24px") | e }};text-align:center;font-family:{{ font | e }};font-size:{{ size | e }}px;line-height:1.6;color:{{ text | e }};" align="center">
+            {%- if social %}
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 16px auto;" align="center">
+                    <tr>
+                        {%- for item in social %}
+                            <td style="padding:0 8px;">
+                                <a href="{{ item.url | d("#") | e }}" target="_blank" style="text-decoration:none;color:{{ link | e }};">
+                                    {%- if item.icon is present %}
+                                        <img src="{{ item.icon | e }}" alt="{{ item.label | d("") | e }}" width="24" height="24" style="display:block;border:0;outline:none;width:24px;height:24px;" />
+                                    {%- else %}
+                                        {{ item.label | d("") | e }}
+                                    {%- endif %}
+                                </a>
+                            </td>
+                        {%- endfor %}
+                    </tr>
+                </table>
+            {%- endif %}
+
+            {%- if address is truthy %}
+                <p style="margin:0 0 8px 0;font-family:{{ font | e }};font-size:{{ size | e }}px;color:{{ text | e }};line-height:1.6;">
+                    {{ address | e }}
+                </p>
+            {%- endif %}
+
+            <p style="margin:0 0 8px 0;font-family:{{ font | e }};font-size:{{ size | e }}px;line-height:1.6;">
+                <a href="{{ p.unsubscribe_url | d("#") | e }}" target="_blank" style="color:{{ link | e }};text-decoration:underline;">{{ p.unsubscribe_text | d("Unsubscribe") | e }}</a>
+                {%- if web is truthy %}
+                    &nbsp;&bull;&nbsp;
+                    <a href="{{ web | e }}" target="_blank" style="color:{{ link | e }};text-decoration:underline;">{{ p.web_version_text | d("View in browser") | e }}</a>
+                {%- endif %}
+            </p>
+
+            {%- if copyright is truthy %}
+                <p style="margin:0;font-family:{{ font | e }};font-size:{{ size | e }}px;color:{{ text | e }};line-height:1.6;">
+                    {{ copyright | e }}
+                </p>
+            {%- endif %}
+        </td>
+    </tr>
+</table>

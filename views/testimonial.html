@@ -1,0 +1,44 @@
+{%- set quote = p.quote | d("") -%}
+{%- set name = p.author_name | d(p.author | d("")) -%}
+{%- set role = p.author_role | d(p.role | d("")) -%}
+{%- set avatar = p.avatar_src | d("") -%}
+{%- set color = p.text_color | d("#555555") -%}
+{%- set font = p.font_family | d("Arial, Helvetica, sans-serif") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:{{ p.bg_color | d("#ffffff") | e }};">
+    <tr>
+        <td style="padding:{{ p.padding | d("16px 24px") | e }};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="border-left:3px solid {{ p.accent_color | d("#185FA5") | e }};padding:16px 20px;">
+                        {%- if quote is truthy %}
+                            <p style="margin:0 0 16px 0;font-family:{{ font | e }};font-size:16px;line-height:1.6;color:{{ color | e }};font-style:italic;">
+                                &ldquo;{{ quote | s }}&rdquo;
+                            </p>
+                        {%- endif %}
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                {%- if avatar is truthy %}
+                                    <td style="vertical-align:middle;padding-right:12px;" valign="middle">
+                                        <img src="{{ avatar | e }}" alt="{{ name | e }}" width="40" height="40" style="display:block;width:40px;height:40px;border-radius:20px;border:0;outline:none;" />
+                                    </td>
+                                {%- endif %}
+                                <td style="vertical-align:middle;" valign="middle">
+                                    {%- if name is truthy %}
+                                        <p style="margin:0;font-family:{{ font | e }};font-size:14px;font-weight:bold;color:{{ p.name_color | d("#333333") | e }};line-height:1.4;">
+                                            {{ name | e }}
+                                        </p>
+                                    {%- endif %}
+                                    {%- if role is truthy %}
+                                        <p style="margin:0;font-family:{{ font | e }};font-size:13px;color:{{ color | e }};line-height:1.4;">
+                                            {{ role | e }}
+                                        </p>
+                                    {%- endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

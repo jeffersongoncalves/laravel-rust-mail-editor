@@ -1,0 +1,37 @@
+{%- set headers = p.headers | aslist -%}
+{%- set striped = p.striped | d(true) is truthy -%}
+{%- set stripe = p.stripe_color | d("#f8f9fa") -%}
+{%- set border = p.border_color | d("#e8e8e8") -%}
+{%- set hbg = p.header_bg_color | d("#378ADD") -%}
+{%- set hcolor = p.header_text_color | d("#ffffff") -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:12px 24px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border:1px solid {{ border | e }};border-collapse:collapse;font-family:Arial,sans-serif;font-size:{{ p.font_size | d(13) | e }}px;">
+                {%- if headers %}
+                    <thead>
+                        <tr>
+                            {%- for header in headers %}
+                                <th style="background-color:{{ hbg | e }};color:{{ hcolor | e }};font-weight:bold;padding:10px 12px;text-align:left;border:1px solid {{ border | e }};">
+                                    {{ header | e }}
+                                </th>
+                            {%- endfor %}
+                        </tr>
+                    </thead>
+                {%- endif %}
+                <tbody>
+                    {%- for row in p.rows | aslist %}
+                        {%- set row_bg = stripe if (striped and loop.index0 is odd) else "#ffffff" %}
+                        <tr>
+                            {%- for cell in row | aslist %}
+                                <td style="background-color:{{ row_bg | e }};padding:8px 12px;border:1px solid {{ border | e }};color:#333333;">
+                                    {{ cell | e }}
+                                </td>
+                            {%- endfor %}
+                        </tr>
+                    {%- endfor %}
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
