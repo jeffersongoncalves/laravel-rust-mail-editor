@@ -16,7 +16,7 @@ Rust port of [jeffersongoncalves/laravel-mail-editor](https://github.com/jeffers
 
 ```toml
 [dependencies]
-laravel-rust-mail-editor = "0.1"
+jeffersongoncalves-laravel-rust-mail-editor = "0.1"
 ```
 
 ```rust

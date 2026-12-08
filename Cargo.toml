@@ -1,5 +1,5 @@
 [package]
-name = "laravel-rust-mail-editor"
+name = "jeffersongoncalves-laravel-rust-mail-editor"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
@@ -7,6 +7,9 @@ description = "Block-based email templates for Laravel for Rust: 22 blocks rende
 license = "MIT"
 repository = "https://github.com/jeffersongoncalves/laravel-rust-mail-editor"
 keywords = ["laravel", "email", "email-templates", "newsletter", "mail"]
+
+[lib]
+name = "laravel_rust_mail_editor"
 
 [dependencies]
 laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
