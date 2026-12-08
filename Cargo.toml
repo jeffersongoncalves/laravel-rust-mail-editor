@@ -12,7 +12,7 @@ keywords = ["laravel", "email", "email-templates", "newsletter", "mail"]
 laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
 crc32fast = "1"
 font8x8 = { version = "0.3", default-features = false }
-minijinja = "2"
+minijinja = "3"
 png = "0.18"
 regex = "1"
 serde = { version = "1", features = ["derive"] }
