@@ -2,7 +2,7 @@
 
 use std::sync::LazyLock;
 
-use minijinja::value::ValueKind;
+use minijinja::value::{Serde, ValueKind};
 use minijinja::{AutoEscape, Environment, UndefinedBehavior, context};
 use regex::{Captures, Regex};
 use serde::{Deserialize, Serialize};
@@ -372,8 +372,8 @@ pub(crate) fn view(name: &str, props: &Props, extras: &Value) -> laravel::Result
         .get_template(name)
         .and_then(|template| {
             template.render(context! {
-                p => props,
-                x => extras,
+                p => minijinja::Value::from(Serde(props)),
+                x => minijinja::Value::from(Serde(extras)),
             })
         })
         .map_err(|error| laravel::Error::msg(format!("mail-editor view {name}: {error:#}")))
