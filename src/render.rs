@@ -372,8 +372,8 @@ pub(crate) fn view(name: &str, props: &Props, extras: &Value) -> laravel::Result
         .get_template(name)
         .and_then(|template| {
             template.render(context! {
-                p => minijinja::Value::from_serialize(props),
-                x => minijinja::Value::from_serialize(extras),
+                p => props,
+                x => extras,
             })
         })
         .map_err(|error| laravel::Error::msg(format!("mail-editor view {name}: {error:#}")))
