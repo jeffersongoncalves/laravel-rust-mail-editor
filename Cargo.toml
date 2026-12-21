@@ -12,7 +12,7 @@ keywords = ["laravel", "email", "email-templates", "newsletter", "mail"]
 name = "laravel_rust_mail_editor"
 
 [dependencies]
-laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.3.0", default-features = false, features = ["database"] }
 crc32fast = "1"
 font8x8 = { version = "0.3", default-features = false }
 minijinja = { version = "3", features = ["serde"] }
@@ -23,5 +23,5 @@ serde_json = "1"
 url = "2"
 
 [dev-dependencies]
-laravel-rust = { version = "0.2.0", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.3.0", default-features = false, features = ["database-sqlite"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
